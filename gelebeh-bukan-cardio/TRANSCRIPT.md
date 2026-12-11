@@ -16,3 +16,8 @@ Format B (PDF V-Stepper), warna Soft Kettlebell. 1080×1920, 60 fps, 70.1 s, 9 k
 
 Sumber fakta: Westcott WL (2012) Resistance training is medicine, Curr Sports Med Rep 11(4):209-216; ACE (EPOC);
 Cleveland Clinic (afterburn); Børsheim E & Bahr R (2003) Sports Med 33(14):1037-1060.
+
+## Final
+- Semua tulisan 20% lebih kecil daripada saiz Format B (headline 80px, sub 37.6px, pill otot 25.6px, chip 15.2px, nota 16px).
+- CTA: "UPGRADE BODY?" satu baris.
+- Render: `renders/Gelebeh-Bukan-Cardio-FINAL-CRF14.mp4` — H.264 CRF 14, 1080×1920, 60 fps, SDR bt709, 70.1 s, ~294 MB (33.6 Mbps), AAC.
