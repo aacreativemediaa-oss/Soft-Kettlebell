@@ -1,0 +1,114 @@
+<template>
+  <style>
+@font-face { font-family: 'Anton'; src: url('assets/fonts/Anton-Regular.woff2') format('woff2'); font-weight: 400; }
+@font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat-Variable.woff2') format('woff2'); font-weight: 100 900; }
+
+#root { position: absolute; inset: 0; overflow: hidden; }
+/* Social safe area (TikTok + Reels + Shorts): y 288-1248; x 120-888 above y 840, x 120-780 below.
+   Lower-band blocks are left-aligned from x 120 and at most 660 px wide; .up blocks centre in 120-888. */
+.row { position: absolute; left: 120px; width: 660px; display: flex; justify-content: flex-start; align-items: center; gap: 22px; }
+.col { position: absolute; left: 120px; width: 660px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.row.up, .col.up { left: 120px; width: 768px; justify-content: center; align-items: center; }
+.hd { font-family: 'Anton', sans-serif; text-transform: uppercase; line-height: 1.02; color: #fff;
+      -webkit-text-stroke: 8px #0B0B0B; paint-order: stroke fill; letter-spacing: 1px; white-space: nowrap;
+      text-shadow: 0 10px 0 rgba(0,0,0,.35); opacity: 0; }
+.hero { font-size: 93px; }
+.head { font-size: 75px; }
+.sub { font-size: 56px; -webkit-text-stroke-width: 10px; }
+.y { color: #FFE600; } .g { color: #39FF14; } .p { color: #FF3D8B; }
+.pill { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 24px; letter-spacing: 1px;
+        text-transform: uppercase; color: #0B0B0B; background: #FFE600; border: 5px solid #0B0B0B;
+        border-radius: 999px; padding: 12px 30px; box-shadow: 0 8px 0 #0B0B0B; white-space: nowrap;
+        display: flex; align-items: center; gap: 14px; opacity: 0; }
+.pill.dark { background: rgba(11,11,11,.88); color: #fff; border-color: #fff; box-shadow: 0 8px 0 rgba(0,0,0,.5); }
+.pill.green { background: #39FF14; }
+.pill.pink { background: #FF3D8B; color: #fff; }
+.pill.white { background: #fff; }
+.badge { width: 150px; height: 150px; border-radius: 50%; background: #FF3D8B; border: 8px solid #0B0B0B;
+         box-shadow: 0 10px 0 #0B0B0B; display: flex; align-items: center; justify-content: center;
+         font-family: 'Anton', sans-serif; font-size: 56px; color: #fff; opacity: 0; flex: none; }
+.card { background: rgba(11,11,11,.86); border: 5px solid #fff; border-radius: 34px; padding: 30px 38px;
+        box-shadow: 0 14px 0 rgba(0,0,0,.45); opacity: 0; }
+.lbl { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 24px; color: #fff;
+       text-transform: uppercase; letter-spacing: 1px; white-space: nowrap; }
+svg { display: block; }
+
+.cbox { position: relative; display: inline-block; width: 300px; height: 1.08em; vertical-align: top; }
+.cnum { position: absolute; left: 0; top: 0; white-space: nowrap; transform-origin: 0% 60%; }
+.h150 { font-size: 100px; line-height: 1.0; }
+.s70 { font-size: 47px; line-height: 1.08; -webkit-text-stroke-width: 6px; }
+.anat .t { font-size: 19px !important; }
+.anat .c { font-size: 11px !important; }
+
+.chip { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 19px; letter-spacing: 1px; text-transform: uppercase;
+        color: #0B0B0B; background: #FFE600; border: 3px solid #0B0B0B; border-radius: 999px; padding: 5px 14px; white-space: nowrap; }
+.pill { font-size: 24px; padding: 9px 22px; border-width: 4px; box-shadow: 0 6px 0 #0B0B0B; gap: 10px; }
+.card { padding: 16px 20px; border-radius: 22px; border-width: 4px; }
+.lbl { font-size: 24px; }
+
+.blk { display: inline-flex; align-items: center; gap: 14px; font-family: 'Anton', sans-serif; font-size: 47px; line-height: 1.12;
+       text-transform: uppercase; letter-spacing: 1px; padding: 4px 22px 6px; border: 5px solid #0B0B0B; border-radius: 16px;
+       box-shadow: 0 8px 0 #0B0B0B; white-space: nowrap; opacity: 0; }
+.blk.pink { background: #FF3D8B; color: #fff; }
+.blk.green { background: #39FF14; color: #0B0B0B; }
+.blk.yellow { background: #FFE600; color: #0B0B0B; }
+.blk.white { background: #fff; color: #0B0B0B; }
+.nb { width: 96px; height: 96px; border-radius: 50%; background: #FF3D8B; border: 6px solid #0B0B0B; box-shadow: 0 8px 0 #0B0B0B;
+      display: flex; align-items: center; justify-content: center; font-family: 'Anton', sans-serif; font-size: 58px;
+      color: #fff; flex: none; opacity: 0; }
+.panel { position: absolute; left: 99px; width: 882px; background: rgba(11,11,11,.88); border: 5px solid #fff; border-radius: 30px;
+         box-shadow: 0 14px 0 rgba(0,0,0,.45); opacity: 0; }
+.mp { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 32px; text-transform: uppercase; letter-spacing: .5px;
+      color: #0B0B0B; background: #FF3D8B; border: 4px solid #0B0B0B; border-radius: 999px; padding: 6px 24px 7px;
+      box-shadow: 0 6px 0 #0B0B0B; white-space: nowrap; opacity: 0; }
+.vl { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 25px; color: #fff; text-align: center;
+      letter-spacing: 2px; margin-top: 6px; }
+.chip2 { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 19px; letter-spacing: 2px; text-transform: uppercase;
+         color: #0B0B0B; background: #FFE600; border-radius: 999px; padding: 4px 14px; white-space: nowrap; display: inline-block; }
+.note { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 20px; line-height: 1.3; color: #cfcfcf; }
+.row28 { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 28px; line-height: 1.22; color: #fff;
+         display: flex; align-items: flex-start; gap: 10px; opacity: 0; }
+.row28 svg { flex: none; margin-top: 1px; }
+.pill32 { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 32px; text-transform: uppercase; color: #0B0B0B;
+          border: 4px solid #0B0B0B; border-radius: 999px; padding: 8px 26px 9px; box-shadow: 0 6px 0 #0B0B0B; white-space: nowrap;
+          display: flex; align-items: center; gap: 12px; opacity: 0; }
+.pill32.green { background: #39FF14; } .pill32.white { background: #fff; }
+
+  </style>
+  <div id="root" data-composition-id="g01" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div class="col" style="top: 640px; left: 120px; width: 840px; gap: 4px;" data-layout-allow-safe-zone>
+      <div id="g01-t1" class="hd h150">NAK TRIM</div>
+      <div style="display:flex; align-items:center; gap: 16px;"><div id="g01-t2" class="hd h150 y">GELEBEH?</div><div id="g01-fl" style="opacity:0"><svg width="70" height="90" viewBox="0 0 92 118"><path d="M46 4 C58 30 86 44 84 76 C82 102 64 114 46 114 C26 114 8 100 8 76 C8 58 20 46 28 36 C30 50 36 56 42 58 C38 40 40 20 46 4 Z" fill="#FF7A00" stroke="#0B0B0B" stroke-width="6" stroke-linejoin="round"/><path d="M46 60 C54 74 66 80 64 94 C62 106 54 110 46 110 C36 110 28 104 28 94 C28 84 36 78 40 70 C42 78 46 80 48 80 C46 72 44 66 46 60 Z" fill="#FFE600"/></svg></div></div>
+      <div id="g01-s" class="blk pink" style="margin-top: 10px;"><svg width="44" height="40" viewBox="0 0 100 90"><path d="M50 6 L95 84 H5 Z" fill="#FFE600" stroke="#0B0B0B" stroke-width="8" stroke-linejoin="round"/><path d="M50 32 V56" stroke="#0B0B0B" stroke-width="10" stroke-linecap="round"/><circle cx="50" cy="70" r="6" fill="#0B0B0B"/></svg>JANGAN FOKUS CARDIO</div>
+    </div>
+    <div class="col" style="top: 1060px; left: 120px; width: 840px;" data-layout-allow-safe-zone>
+      <div id="g01-save" class="blk green" style="flex-direction: column; align-items: flex-start; gap: 0; padding: 6px 24px 8px;">
+        <div style="display:flex; align-items:center; gap: 14px;"><svg width="34" height="42" viewBox="0 0 44 54"><path id="g01-mark" d="M6 4 H38 V50 L22 38 L6 50 Z" fill="#fff" stroke="#0B0B0B" stroke-width="5" stroke-linejoin="round"/></svg><svg width="40" height="40" viewBox="0 0 44 44"><g id="g01-rp" fill="none" stroke="#0B0B0B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 18 a14 14 0 0 1 26 -6"/><path d="M36 26 a14 14 0 0 1 -26 6"/><path d="M34 4 v8 h-8"/><path d="M10 40 v-8 h8"/></g></svg>SAVE &amp; REPOST VIDEO</div>
+        <div>SEBELUM HILANG!</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      // Times below are written in film seconds; T(x) converts to this scene's clock.
+      const T0 = 0.0;
+      const T = (x) => +(x - T0).toFixed(4);
+      const END = T(5.5000);
+      const tl = gsap.timeline({ paused: true });
+      const q = (s) => "#g01-" + s;
+      tl.fromTo(q("t1"), { opacity: 0, scale: 1.35 }, { opacity: 1, scale: 1, duration: 0.3, ease: "expo.out" }, 0.03);
+      tl.fromTo(q("t2"), { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.32, ease: "expo.out" }, T(0.35));
+      tl.fromTo(q("fl"), { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(2.2)" }, T(0.55));
+      tl.fromTo(q("s"), { opacity: 0, scale: 2.4, rotation: -12 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.26, ease: "power4.out" }, T(1.0));
+      tl.fromTo(q("fl"), { scale: 1 }, { scale: 1.12, duration: 0.3, yoyo: true, repeat: 7, ease: "sine.inOut" }, T(1.0));
+      tl.fromTo(q("save"), { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(2.2)" }, T(2.6));
+      tl.fromTo(q("mark"), { fill: "#ffffff" }, { fill: "#FFE600", duration: 0.12 }, T(3.10));
+      tl.fromTo(q("rp"), { rotation: 0 }, { rotation: 360, duration: 0.5, ease: "power2.inOut", svgOrigin: "22 22" }, T(3.30));
+      tl.fromTo(q("save"), { scale: 1 }, { scale: 1.08, duration: 0.1, yoyo: true, repeat: 1, ease: "power2.out" }, T(3.10));
+      tl.to([q("t1"), q("t2"), q("fl"), q("s"), q("save")], { opacity: 0, filter: "blur(10px)", scale: 0.92, duration: 0.16, ease: "power2.in" }, T(5.3));
+      tl.set([q("t1"), q("t2"), q("fl"), q("s"), q("save")], { opacity: 0 }, T(5.470));
+
+      window.__timelines["g01"] = tl;
+    })();
+  </script>
+</template>

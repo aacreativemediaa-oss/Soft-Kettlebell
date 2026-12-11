@@ -1,0 +1,92 @@
+[
+ {
+  "id": "c01",
+  "src": "video_20251202_073451_edit.mp4",
+  "ss": 0.0,
+  "start": 0.0,
+  "end": 5.5,
+  "music": false,
+  "lufs": -18.8,
+  "vol": 0.0123
+ },
+ {
+  "id": "c02",
+  "src": "IMG_1993.mov",
+  "ss": 0.5,
+  "start": 5.5,
+  "end": 13.5,
+  "music": false,
+  "lufs": -53.6,
+  "vol": 0.6761
+ },
+ {
+  "id": "c03",
+  "src": "video_20260316_010715.mp4",
+  "ss": 3.0,
+  "start": 13.5,
+  "end": 20.5,
+  "music": false,
+  "lufs": -38.2,
+  "vol": 0.1148
+ },
+ {
+  "id": "c04",
+  "src": "video_20251226_112659.mp4",
+  "ss": 0.5,
+  "start": 20.5,
+  "end": 32.5,
+  "music": false,
+  "lufs": -30.7,
+  "vol": 0.0484
+ },
+ {
+  "id": "c05",
+  "src": "video_20260713_134440.mp4",
+  "ss": 14.0,
+  "start": 32.5,
+  "end": 44.5,
+  "music": false,
+  "lufs": -34.4,
+  "vol": 0.0741
+ },
+ {
+  "id": "c06",
+  "src": "IMG_2772.MOV",
+  "ss": 0.5,
+  "start": 44.5,
+  "end": 56.5,
+  "music": false,
+  "lufs": -45.4,
+  "vol": 0.263
+ },
+ {
+  "id": "c07",
+  "src": "video_20260523_100816.MP4",
+  "ss": 5.0,
+  "start": 56.5,
+  "end": 60.0,
+  "music": false,
+  "lufs": -31.0,
+  "vol": 0.0501
+ },
+ {
+  "id": "c08",
+  "src": "video_20260627_133228.mp4",
+  "ss": 2.8,
+  "start": 60.0,
+  "end": 64.6,
+  "music": false,
+  "lufs": -29.0,
+  "vol": 0.0398
+ },
+ {
+  "id": "c09",
+  "src": "video_20260621_114944.mp4",
+  "ss": 18.0,
+  "start": 64.6,
+  "end": 70.1,
+  "music": false,
+  "lufs": -37.7,
+  "vol": 0.1084
+ }
+]

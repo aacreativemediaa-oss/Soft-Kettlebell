@@ -1,0 +1,39 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    #fx-flash { position: absolute; inset: 0; background: #ffffff; opacity: 0; }
+    #fx-vig { position: absolute; inset: 0; background: radial-gradient(ellipse 75% 60% at 50% 48%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%); }
+    #fx-bar { position: absolute; left: 0; top: 0; width: 1080px; height: 12px; background: rgba(0,0,0,.35); }
+    #fx-fill { position: absolute; left: 0; top: 0; width: 1080px; height: 12px; transform-origin: 0 50%;
+               background: linear-gradient(90deg, #FF3D8B, #39FF14); }
+  </style>
+  <div id="root" data-composition-id="fx" data-width="1080" data-height="1920" data-layout-ignore>
+    <div id="fx-vig"></div>
+    <div id="fx-bar"><div id="fx-fill"></div></div>
+    <div id="fx-flash"></div>
+  </div>
+  <script>
+    (function () {
+      // White flash on every cut: 2 frames up, 0.2 s down.
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#fx-flash", { opacity: 0 }, { opacity: 0.92, duration: 0.034, ease: "none" }, 5.466);
+      tl.to("#fx-flash", { opacity: 0, duration: 0.2, ease: "power2.out" }, 5.500);
+      tl.fromTo("#fx-flash", { opacity: 0 }, { opacity: 0.92, duration: 0.034, ease: "none", immediateRender: false }, 13.466);
+      tl.to("#fx-flash", { opacity: 0, duration: 0.2, ease: "power2.out" }, 13.500);
+      tl.fromTo("#fx-flash", { opacity: 0 }, { opacity: 0.92, duration: 0.034, ease: "none", immediateRender: false }, 20.466);
+      tl.to("#fx-flash", { opacity: 0, duration: 0.2, ease: "power2.out" }, 20.500);
+      tl.fromTo("#fx-flash", { opacity: 0 }, { opacity: 0.92, duration: 0.034, ease: "none", immediateRender: false }, 32.466);
+      tl.to("#fx-flash", { opacity: 0, duration: 0.2, ease: "power2.out" }, 32.500);
+      tl.fromTo("#fx-flash", { opacity: 0 }, { opacity: 0.92, duration: 0.034, ease: "none", immediateRender: false }, 44.466);
+      tl.to("#fx-flash", { opacity: 0, duration: 0.2, ease: "power2.out" }, 44.500);
+      tl.fromTo("#fx-flash", { opacity: 0 }, { opacity: 0.92, duration: 0.034, ease: "none", immediateRender: false }, 56.466);
+      tl.to("#fx-flash", { opacity: 0, duration: 0.2, ease: "power2.out" }, 56.500);
+      tl.fromTo("#fx-flash", { opacity: 0 }, { opacity: 0.92, duration: 0.034, ease: "none", immediateRender: false }, 59.966);
+      tl.to("#fx-flash", { opacity: 0, duration: 0.2, ease: "power2.out" }, 60.000);
+      tl.fromTo("#fx-flash", { opacity: 0 }, { opacity: 0.92, duration: 0.034, ease: "none", immediateRender: false }, 64.566);
+      tl.to("#fx-flash", { opacity: 0, duration: 0.2, ease: "power2.out" }, 64.600);
+      tl.fromTo("#fx-fill", { scaleX: 0 }, { scaleX: 1, duration: 70.1, ease: "none" }, 0);
+      window.__timelines["fx"] = tl;
+    })();
+  </script>
+</template>
