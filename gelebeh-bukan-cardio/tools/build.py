@@ -358,7 +358,7 @@ B_CSS = f"""
 .blk.green {{ background: {GREEN}; color: {INK}; }}
 .blk.yellow {{ background: {YELLOW}; color: {INK}; }}
 .blk.white {{ background: #fff; color: {INK}; }}
-.nb {{ width: 96px; height: 96px; border-radius: 50%; background: {PINK}; border: 6px solid {INK}; box-shadow: 0 8px 0 {INK};
+.nb {{ width: 78px; height: 78px; border-radius: 50%; background: {PINK}; border: 6px solid {INK}; box-shadow: 0 8px 0 {INK};
       display: flex; align-items: center; justify-content: center; font-family: 'Anton', sans-serif; font-size: 58px;
       color: #fff; flex: none; opacity: 0; }}
 .panel {{ position: absolute; left: 99px; width: 882px; background: rgba(11,11,11,.88); border: 5px solid #fff; border-radius: 30px;
@@ -651,10 +651,10 @@ def scenes():
         <div id="g09-t2" class="hd h150 y">UPGRADE</div>
       </div>
     </div>
-    <div class="col" style="top: 506px; left: 120px; width: 840px;" data-layout-allow-safe-zone>
+    <div class="col" style="top: 466px; left: 120px; width: 840px;" data-layout-allow-safe-zone>
       <div id="g09-t3" class="hd h150 p">BODY?</div>
     </div>
-    <div class="row" style="top: 690px; left: 120px; width: 840px;">
+    <div class="row" style="top: 600px; left: 120px; width: 840px;">
       <div id="g09-card" style="opacity:0; background:#fff; border: 6px solid {INK}; border-radius: 30px; padding: 16px 34px 20px;
            box-shadow: 0 12px 0 {INK}; display:flex; flex-direction:column; align-items:flex-start;">
         <div class="blk pink" style="opacity:1; font-size: 47px; box-shadow:none; border-width: 4px;">START BERSENAM</div>
@@ -860,12 +860,24 @@ def index_file(files):
 """
 
 
+TEXT_SCALE = 0.8   # 11 Dec 2026: every text size 20 % smaller (font sizes + text outlines)
+
+
+def shrink_text(html):
+    import re
+    f = lambda m: f"{m.group(1)}{round(float(m.group(2)) * TEXT_SCALE, 1):g}{m.group(3)}"
+    html = re.sub(r"(font-size:\s*)([\d.]+)(px)", f, html)
+    html = re.sub(r'(font-size=")([\d.]+)(")', f, html)
+    html = re.sub(r"(-webkit-text-stroke(?:-width)?:\s*)([\d.]+)(px)", f, html)
+    return html
+
+
 if __name__ == "__main__":
     groups = script_groups()
     os.makedirs(os.path.join(ROOT, "compositions"), exist_ok=True)
     files = scenes()
     for sid, (_, _, html) in files.items():
-        open(os.path.join(ROOT, "compositions", sid + ".html"), "w").write(html)
+        open(os.path.join(ROOT, "compositions", sid + ".html"), "w").write(shrink_text(html))
     open(os.path.join(ROOT, "compositions", "fx.html"), "w").write(fx_file())
     open(os.path.join(ROOT, "index.html"), "w").write(index_file(files))
     print(f"{len(files)} scenes, {len(SFX)} sfx, {DUR}s")
