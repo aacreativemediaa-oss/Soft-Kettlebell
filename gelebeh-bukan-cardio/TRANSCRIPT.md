@@ -1,16 +1,18 @@
-# Skrip / transkrip — Obese Tapi Malas Nak Jogging? Buat 3 Senaman Mudah Ni
+# Nak trim gelebeh jangan fokus cardio — skrip atas skrin (tiada VO)
 
-Video tanpa voiceover; footage tiada percakapan (bunyi latar sahaja, −57 LUFS; c06 dimute kerana ada muzik).
-"Transkrip" ialah skrip teks di skrin. Format terkini (`../FORMAT.md`): headline 100 px, sub / pelekat 47 px, caption 40 px, label 19 px.
+Format B (PDF V-Stepper), warna Soft Kettlebell. 1080×1920, 60 fps, 70.1 s, 9 klip, tiada muzik, tiada caption track.
 
-| Masa | Babak | Footage | Grafik | Caption |
-|---|---|---|---|---|
-| 0.0–5.0 | Hook (satu shot, kelajuan asal) | video_20251202_073327_edit (baju merah di trek larian) | **OBESE TAPI / MALAS NAK / JOGGING?** · BUAT **3** SENAMAN MUDAH NI · pelekat *Save & repost video sebelum hilang* | — |
-| 5.0–17.0 | #1 Goblet Squat (12 s) | blue_F90C.MOV | LATIHAN #1 · **GOBLET / SQUAT** → SETIAP LATIHAN · **12 REPS × 3 SET** (menurun setiap rep) · pemasa rehat 1:00 → 0:00 · *Otot bekerja: peha & punggung* | PEGANG KETTLEBELL / DEPAN DADA |
-| 17.0–29.0 | #2 Kettlebell Halos (12 s) | video_20260621_114808 (halos berdiri) | LATIHAN #2 · **KETTLEBELL / HALOS** → 12 REPS × 3 SET · pemasa · *Otot bekerja: bahu & core* | PUSING KETTLEBELL / KELILING KEPALA |
-| 29.0–41.0 | #3 Kettlebell Swing (12 s) | video_20260713_134440 | LATIHAN #3 · **KETTLEBELL / SWING** → 12 REPS × 3 SET · pemasa · *Otot bekerja: punggung & hamstring* | HAYUN DARI / PINGGUL |
-| 41.0–46.0 | Total body | IMG_1994 (lunge dua kettlebell) | KOMBINASI 3 SENAMAN NI · **TOTAL BODY / WORKOUT** · ✓ Goblet squat: kaki & punggung · ✓ Halos: bahu, lengan & core · ✓ Swing: belakang & pinggul | — |
-| 46.0–52.5 | Afterburn effect | IMG_2537b (squat dalam rumah) | Rajah EPOC · ✓ Masa workout: bakar kalori · ✓ Lepas workout: masih bakar! · **AFTERBURN / EFFECT** | KALORI TERUS TERBAKAR / LEPAS WORKOUT |
-| 52.5–55.5 | USP | video_20260523_100816 (picit 8KG) | MATERIAL · **LEMBUT** · Soft kettlebell | — |
-| 55.5–60.1 | USP | video_20260627_133228 (jatuh atas kaki) | BILA TERJATUH · **TAK PECAH** → KENA KAKI · **TAK SAKIT** (gegar kamera pada dua hentakan) | — |
-| 60.1–65.5 | CTA | lv_0_20250701221815 (4KG) | **2027 NAK UPGRADE / BODY?** · butang START BERSENAM **SEKARANG!** · Kettlebell kat beg kuning · anak panah kiri | — |
+| Masa | Klip | Babak | Teks atas skrin |
+|---|---|---|---|
+| 0.0–5.5 | c01 073451 (trek, satu shot) | Hook | NAK TRIM / GELEBEH? 🔥 · ⚠ JANGAN FOKUS CARDIO · sticker: SAVE & REPOST VIDEO SEBELUM HILANG! |
+| 5.5–13.5 | c02 IMG_1993 | ① Edukasi | CARDIO VS LATIHAN BERAT · Cardio: ✓ Bakar kalori masa bersenam, ✗ Kurang bina otot · Latihan berat: ✓ Bakar kalori + afterburn, ✓ Bina & kekalkan otot, ✓ Metabolisma rehat naik · nota sumber Westcott 2012 · ✓ Cara betul: fokus latihan berat |
+| 13.5–20.5 | c03 010715 | ② Edukasi | AFTERBURN EFFECT · graf SENAMAN → AFTERBURN 🔥 · ✓ Badan terus bakar kalori lepas senaman · *nota ±6–15% (ACE; Cleveland Clinic; Børsheim & Bahr 2003) |
+| 20.5–32.5 | c04 112659 | Senaman #1 | GOBLET SQUAT · otot: peha depan (quad), punggung (glute), core · SETIAP LATIHAN 12→7 REPS × 3 SET · rehat 1:00 |
+| 32.5–44.5 | c05 134440 (ss14) | Senaman #2 | KETTLEBELL SWING · otot: punggung (glute), hamstring, core & belakang · 12→7 REPS × 3 SET · rehat 1:00 |
+| 44.5–56.5 | c06 IMG_2772 | Senaman #3 | KETTLEBELL HALOS · otot: bahu, lengan (trisep), core · 12→8 REPS × 3 SET · rehat 1:00 |
+| 56.5–60.0 | c07 100816 | USP | SOFT KETTLEBELL · MATERIAL LEMBUT |
+| 60.0–64.6 | c08 133228 | USP | TERJATUH? TAK PECAH · TERKENA KAKI? TAK SAKIT (shake pada hentakan) |
+| 64.6–70.1 | c09 114944 (ss18) | CTA | kalendar 2026→2027 · 2027 NAK UPGRADE BODY? · kad putih: START BERSENAM SEKARANG! |
+
+Sumber fakta: Westcott WL (2012) Resistance training is medicine, Curr Sports Med Rep 11(4):209-216; ACE (EPOC);
+Cleveland Clinic (afterburn); Børsheim E & Bahr R (2003) Sports Med 33(14):1037-1060.
