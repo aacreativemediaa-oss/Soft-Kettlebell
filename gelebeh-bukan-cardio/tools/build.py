@@ -648,13 +648,10 @@ def scenes():
       <div id="g09-cal" style="opacity:0;">{cal}</div>
       <div style="display:flex; flex-direction:column;">
         <div id="g09-t1" class="hd h150">2027 NAK</div>
-        <div id="g09-t2" class="hd h150 y">UPGRADE</div>
+        <div style="display:flex; gap: 22px;"><div id="g09-t2" class="hd h150 y">UPGRADE</div><div id="g09-t3" class="hd h150 p">BODY?</div></div>
       </div>
     </div>
-    <div class="col" style="top: 466px; left: 120px; width: 840px;" data-layout-allow-safe-zone>
-      <div id="g09-t3" class="hd h150 p">BODY?</div>
-    </div>
-    <div class="row" style="top: 600px; left: 120px; width: 840px;">
+    <div class="row" style="top: 520px; left: 120px; width: 840px;">
       <div id="g09-card" style="opacity:0; background:#fff; border: 6px solid {INK}; border-radius: 30px; padding: 16px 34px 20px;
            box-shadow: 0 12px 0 {INK}; display:flex; flex-direction:column; align-items:flex-start;">
         <div class="blk pink" style="opacity:1; font-size: 47px; box-shadow:none; border-width: 4px;">START BERSENAM</div>
