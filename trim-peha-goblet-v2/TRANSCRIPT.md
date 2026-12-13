@@ -15,3 +15,7 @@ Teks pada skala dikecilkan (headline 80px). Masa ikut cap masa perkataan Whisper
 | 47.8–57.2 | Beginner 4kg, ambil 2 biji, jimat shipping | pill Beginner: mula dengan 4KG · 4KG ×2 · ✓ Ambil 2 biji: senang latihan 2 tangan · ✓ Lebih jimat shipping! |
 | 56.3–60.0 | Harga tengah murah, rugi tak grab | pills Harga tengah murah sekarang! · Rugi tak grab! |
 | 60.0–63.6 | Pilih berat dekat beg kuning dan terus check out | pills 🛒 Pilih berat kat beg kuning · ✓ Terus check out |
+
+## Final
+`renders/Trim-Peha-Goblet-V2-FINAL-CRF14.mp4` — H.264 CRF 14, 1080×1920, 60 fps, SDR bt709, 63.6 s, ~260 MB (32.7 Mbps).
+Audio sama seperti video asal (−28.7 LUFS, tidak diubah).
