@@ -1,0 +1,131 @@
+<template>
+  <style>
+@font-face { font-family: 'Anton'; src: url('assets/fonts/Anton-Regular.woff2') format('woff2'); font-weight: 400; }
+@font-face { font-family: 'Montserrat'; src: url('assets/fonts/Montserrat-Variable.woff2') format('woff2'); font-weight: 100 900; }
+
+#root { position: absolute; inset: 0; overflow: hidden; }
+/* Social safe area (TikTok + Reels + Shorts): y 288-1248; x 120-888 above y 840, x 120-780 below.
+   Lower-band blocks are left-aligned from x 120 and at most 660 px wide; .up blocks centre in 120-888. */
+.row { position: absolute; left: 120px; width: 660px; display: flex; justify-content: flex-start; align-items: center; gap: 22px; }
+.col { position: absolute; left: 120px; width: 660px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.row.up, .col.up { left: 120px; width: 768px; justify-content: center; align-items: center; }
+.hd { font-family: 'Anton', sans-serif; text-transform: uppercase; line-height: 1.02; color: #fff;
+      -webkit-text-stroke: 6.4px #0B0B0B; paint-order: stroke fill; letter-spacing: 1px; white-space: nowrap;
+      text-shadow: 0 10px 0 rgba(0,0,0,.35); opacity: 0; }
+.hero { font-size: 74.4px; }
+.head { font-size: 60px; }
+.sub { font-size: 44.8px; -webkit-text-stroke-width: 8px; }
+.y { color: #FFE600; } .g { color: #39FF14; } .p { color: #FF3D8B; }
+.pill { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 19.2px; letter-spacing: 1px;
+        text-transform: uppercase; color: #0B0B0B; background: #FFE600; border: 5px solid #0B0B0B;
+        border-radius: 999px; padding: 12px 30px; box-shadow: 0 8px 0 #0B0B0B; white-space: nowrap;
+        display: flex; align-items: center; gap: 14px; opacity: 0; }
+.pill.dark { background: rgba(11,11,11,.88); color: #fff; border-color: #fff; box-shadow: 0 8px 0 rgba(0,0,0,.5); }
+.pill.green { background: #39FF14; }
+.pill.pink { background: #FF3D8B; color: #fff; }
+.pill.white { background: #fff; }
+.badge { width: 150px; height: 150px; border-radius: 50%; background: #FF3D8B; border: 8px solid #0B0B0B;
+         box-shadow: 0 10px 0 #0B0B0B; display: flex; align-items: center; justify-content: center;
+         font-family: 'Anton', sans-serif; font-size: 44.8px; color: #fff; opacity: 0; flex: none; }
+.card { background: rgba(11,11,11,.86); border: 5px solid #fff; border-radius: 34px; padding: 30px 38px;
+        box-shadow: 0 14px 0 rgba(0,0,0,.45); opacity: 0; }
+.lbl { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 19.2px; color: #fff;
+       text-transform: uppercase; letter-spacing: 1px; white-space: nowrap; }
+svg { display: block; }
+
+.cbox { position: relative; display: inline-block; width: 300px; height: 1.08em; vertical-align: top; }
+.cnum { position: absolute; left: 0; top: 0; white-space: nowrap; transform-origin: 0% 60%; }
+.h150 { font-size: 80px; line-height: 1.0; }
+.s70 { font-size: 37.6px; line-height: 1.08; -webkit-text-stroke-width: 4.8px; }
+.anat .t { font-size: 15.2px !important; }
+.anat .c { font-size: 8.8px !important; }
+
+.chip { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 15.2px; letter-spacing: 1px; text-transform: uppercase;
+        color: #0B0B0B; background: #FFE600; border: 3px solid #0B0B0B; border-radius: 999px; padding: 5px 14px; white-space: nowrap; }
+.pill { font-size: 19.2px; padding: 9px 22px; border-width: 4px; box-shadow: 0 6px 0 #0B0B0B; gap: 10px; }
+.card { padding: 16px 20px; border-radius: 22px; border-width: 4px; }
+.lbl { font-size: 19.2px; }
+
+.blk { display: inline-flex; align-items: center; gap: 14px; font-family: 'Anton', sans-serif; font-size: 37.6px; line-height: 1.12;
+       text-transform: uppercase; letter-spacing: 1px; padding: 4px 22px 6px; border: 5px solid #0B0B0B; border-radius: 16px;
+       box-shadow: 0 8px 0 #0B0B0B; white-space: nowrap; opacity: 0; }
+.blk.pink { background: #FF3D8B; color: #fff; }
+.blk.green { background: #39FF14; color: #0B0B0B; }
+.blk.yellow { background: #FFE600; color: #0B0B0B; }
+.blk.white { background: #fff; color: #0B0B0B; }
+.nb { width: 78px; height: 78px; border-radius: 50%; background: #FF3D8B; border: 6px solid #0B0B0B; box-shadow: 0 8px 0 #0B0B0B;
+      display: flex; align-items: center; justify-content: center; font-family: 'Anton', sans-serif; font-size: 46.4px;
+      color: #fff; flex: none; opacity: 0; }
+.panel { position: absolute; left: 99px; width: 882px; background: rgba(11,11,11,.88); border: 5px solid #fff; border-radius: 30px;
+         box-shadow: 0 14px 0 rgba(0,0,0,.45); opacity: 0; }
+.mp { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 25.6px; text-transform: uppercase; letter-spacing: .5px;
+      color: #0B0B0B; background: #FF3D8B; border: 4px solid #0B0B0B; border-radius: 999px; padding: 6px 24px 7px;
+      box-shadow: 0 6px 0 #0B0B0B; white-space: nowrap; opacity: 0; }
+.vl { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 20px; color: #fff; text-align: center;
+      letter-spacing: 2px; margin-top: 6px; }
+.chip2 { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 15.2px; letter-spacing: 2px; text-transform: uppercase;
+         color: #0B0B0B; background: #FFE600; border-radius: 999px; padding: 4px 14px; white-space: nowrap; display: inline-block; }
+.note { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 16px; line-height: 1.3; color: #cfcfcf; }
+.row28 { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 22.4px; line-height: 1.22; color: #fff;
+         display: flex; align-items: flex-start; gap: 10px; opacity: 0; }
+.row28 svg { flex: none; margin-top: 1px; }
+.pill32 { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 25.6px; text-transform: uppercase; color: #0B0B0B;
+          border: 4px solid #0B0B0B; border-radius: 999px; padding: 8px 26px 9px; box-shadow: 0 6px 0 #0B0B0B; white-space: nowrap;
+          display: flex; align-items: center; gap: 12px; opacity: 0; }
+.pill32.green { background: #39FF14; } .pill32.white { background: #fff; }
+
+.pl { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 25.6px; text-transform: uppercase; color: #0B0B0B;
+      background: #fff; border: 4px solid #0B0B0B; border-radius: 999px; padding: 8px 26px 9px; box-shadow: 0 6px 0 #0B0B0B;
+      white-space: nowrap; display: inline-flex; align-items: center; gap: 12px; opacity: 0; }
+.pl.green { background: #39FF14; } .pl.pink { background: #FF3D8B; color: #fff; } .pl.yellow { background: #FFE600; }
+.pl.dark { background: rgba(11,11,11,.88); color: #fff; border-color: #fff; box-shadow: 0 6px 0 rgba(0,0,0,.5); }
+.stack { position: absolute; left: 99px; width: 882px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.tile { width: 150px; border-radius: 22px; background: #FF3D8B; border: 5px solid #0B0B0B; box-shadow: 0 8px 0 #0B0B0B;
+        display: flex; flex-direction: column; align-items: center; padding: 8px 0 10px; opacity: 0; }
+.tile .a { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 17.6px; color: #fff; letter-spacing: 1px; }
+.tile .b { font-family: 'Anton', sans-serif; font-size: 64px; line-height: 1; color: #fff; -webkit-text-stroke: 4.8px #0B0B0B; paint-order: stroke fill; }
+.tile .c { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 17.6px; color: #0B0B0B; text-transform: uppercase; }
+.rest { display: flex; flex-direction: column; align-items: center; gap: 2px; opacity: 0; }
+.rest .t { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 16px; color: #fff; text-transform: uppercase; }
+.dp { display: flex; flex-direction: column; align-items: center; gap: 4px; opacity: 0; }
+.dp .n { font-family: 'Anton', sans-serif; font-size: 30.4px; color: #fff; letter-spacing: 1px; }
+
+  </style>
+  <div id="root" data-composition-id="g03" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="g03-mus" class="panel" style="top: 290px; padding: 18px 24px 16px;" data-layout-allow-safe-zone>
+      <div style="display:flex; align-items:center; gap: 26px;">
+        <div><div style="display:flex; gap: 14px;">
+          <div><svg width="150" height="300" viewBox="0 0 100 200"><path d="M25 36 L17 78 L13 116" fill="none" stroke="#0B0B0B" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 36 L17 78 L13 116" fill="none" stroke="#d8d8d8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M75 36 L83 78 L87 116" fill="none" stroke="#0B0B0B" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M75 36 L83 78 L87 116" fill="none" stroke="#d8d8d8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M41 104 L39 150 L38 192" fill="none" stroke="#0B0B0B" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M41 104 L39 150 L38 192" fill="none" stroke="#d8d8d8" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M59 104 L61 150 L62 192" fill="none" stroke="#0B0B0B" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M59 104 L61 150 L62 192" fill="none" stroke="#d8d8d8" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 32 Q50 26 75 32 L70 64 L66 96 Q50 110 34 96 L30 64 Z" fill="#d8d8d8" stroke="#0B0B0B" stroke-width="2.5" stroke-linejoin="round"/><rect x="45" y="22" width="10" height="10" fill="#d8d8d8" stroke="#0B0B0B" stroke-width="2.5"/><circle cx="50" cy="14" r="11" fill="#d8d8d8" stroke="#0B0B0B" stroke-width="2.5"/><g id="g03-hotf" fill="#FF3D8B" stroke="#0B0B0B" stroke-width="2"><ellipse cx="40" cy="127" rx="7.5" ry="19"/><ellipse cx="60" cy="127" rx="7.5" ry="19"/><rect x="42" y="55" width="16" height="38" rx="5"/></g></svg><div class="vl">DEPAN</div></div>
+          <div><svg width="150" height="300" viewBox="0 0 100 200"><path d="M25 36 L17 78 L13 116" fill="none" stroke="#0B0B0B" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 36 L17 78 L13 116" fill="none" stroke="#d8d8d8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M75 36 L83 78 L87 116" fill="none" stroke="#0B0B0B" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M75 36 L83 78 L87 116" fill="none" stroke="#d8d8d8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M41 104 L39 150 L38 192" fill="none" stroke="#0B0B0B" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M41 104 L39 150 L38 192" fill="none" stroke="#d8d8d8" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M59 104 L61 150 L62 192" fill="none" stroke="#0B0B0B" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M59 104 L61 150 L62 192" fill="none" stroke="#d8d8d8" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 32 Q50 26 75 32 L70 64 L66 96 Q50 110 34 96 L30 64 Z" fill="#d8d8d8" stroke="#0B0B0B" stroke-width="2.5" stroke-linejoin="round"/><rect x="45" y="22" width="10" height="10" fill="#d8d8d8" stroke="#0B0B0B" stroke-width="2.5"/><circle cx="50" cy="14" r="11" fill="#d8d8d8" stroke="#0B0B0B" stroke-width="2.5"/><g id="g03-hotb" fill="#FF3D8B" stroke="#0B0B0B" stroke-width="2"><ellipse cx="41" cy="108" rx="10" ry="9"/><ellipse cx="59" cy="108" rx="10" ry="9"/><ellipse cx="40" cy="135" rx="7" ry="17"/><ellipse cx="60" cy="135" rx="7" ry="17"/></g></svg><div class="vl">BELAKANG</div></div>
+        </div></div>
+        <div style="display:flex; flex-direction:column; align-items:flex-start; gap: 18px;">
+          <span class="chip2">Otot bekerja</span>
+          <div id="g03-mp0" class="mp">Quads</div>
+          <div id="g03-mp1" class="mp">Glutes</div>
+          <div id="g03-mp2" class="mp">Hamstring</div>
+          <div id="g03-mp3" class="mp">Core</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      // Times below are written in film seconds; T(x) converts to this scene's clock.
+      const T0 = 9.4;
+      const T = (x) => +(x - T0).toFixed(4);
+      const END = T(13.2000);
+      const tl = gsap.timeline({ paused: true });
+      const q = (s) => "#g03-" + s;
+      tl.fromTo(q("mus"), { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.36, ease: "back.out(2.2)" }, T(9.5));
+      tl.fromTo(q("mp0"), { opacity: 0, x: 60, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.38, ease: "expo.out" }, T(10.26));
+      tl.fromTo(q("mp1"), { opacity: 0, x: 60, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.38, ease: "expo.out" }, T(10.74));
+      tl.fromTo(q("mp2"), { opacity: 0, x: 60, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.38, ease: "expo.out" }, T(11.4));
+      tl.fromTo(q("mp3"), { opacity: 0, x: 60, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.38, ease: "expo.out" }, T(12.48));
+      tl.fromTo([q("hotf"), q("hotb")], { opacity: 1 }, { opacity: 0.45, duration: 0.45, yoyo: true, repeat: 3, ease: "sine.inOut" }, T(10.26));
+      tl.to([q("mus")], { opacity: 0, filter: "blur(10px)", scale: 0.92, duration: 0.16, ease: "power2.in" }, T(13.08));
+      tl.set([q("mus")], { opacity: 0 }, T(13.250));
+
+      window.__timelines["g03"] = tl;
+    })();
+  </script>
+</template>
