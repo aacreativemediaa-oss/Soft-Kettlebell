@@ -639,26 +639,24 @@ def scenes():
          + slide("ar", 27.80, -40))
     put("g04", 24.60, SRC_DUR, m, s)
 
-    # ---- rc: rep counter, bottom centre, whole video. One count per rep at the bottom of the movement
+    # ---- rc: small rep counter, top centre (above the cap even when standing), whole video. One count per rep at the bottom of the movement
     #      (measured from head height + checked on a 5 fps strip). Resets at the cut to the goblet squat.
     sets = [("Forward lunge", 0.0, LUNGE_REPS), ("Goblet squat", 13.68, SQUAT_REPS)]
     rc_css = f"""
-.rc {{ position: absolute; left: 0; width: {W}px; top: 1490px; display: flex; justify-content: center; }}
-.rcb {{ position: relative; display: flex; align-items: center; gap: 18px; background: #fff; border: 5px solid {INK}; border-radius: 999px;
-       padding: 8px 40px 8px 10px; box-shadow: 0 8px 0 {INK}; opacity: 0; }}
-.rcn {{ position: relative; width: 118px; height: 118px; border-radius: 50%; background: {PINK}; border: 5px solid {INK}; flex: none; }}
+.rc {{ position: absolute; left: 0; width: {W}px; top: 36px; display: flex; justify-content: center; }}
+.rcb {{ position: relative; display: flex; align-items: center; gap: 12px; background: #fff; border: 4px solid {INK}; border-radius: 999px;
+       padding: 5px 24px 5px 5px; box-shadow: 0 6px 0 {INK}; opacity: 0; }}
+.rcn {{ position: relative; width: 72px; height: 72px; border-radius: 50%; background: {PINK}; border: 4px solid {INK}; flex: none; }}
 .rcn span {{ position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
-            font-family: 'Anton', sans-serif; font-size: 84px; line-height: 1; color: #fff; -webkit-text-stroke: 6px {INK}; paint-order: stroke fill; opacity: 0; }}
-.rct {{ display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }}
-.rct .a {{ font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 26px; letter-spacing: 3px; color: {PINK}; text-transform: uppercase; }}
-.rct .b {{ font-family: 'Anton', sans-serif; font-size: 50px; line-height: 1.05; color: {INK}; text-transform: uppercase; white-space: nowrap; }}
+            font-family: 'Anton', sans-serif; font-size: 52px; line-height: 1; color: #fff; -webkit-text-stroke: 5px {INK}; paint-order: stroke fill; opacity: 0; }}
+.rct {{ font-family: 'Anton', sans-serif; font-size: 44px; line-height: 1; letter-spacing: 1px; color: {INK}; text-transform: uppercase; }}
 """
     boxes, s = [], ""
     for j, (name, t0, reps) in enumerate(sets):
         nums = "".join(f'<span id="rc-n{j}_{c}">{c}</span>' for c in range(len(reps) + 1))
         boxes.append(f"""    <div class="rc" data-layout-allow-safe-zone>
       <div id="rc-b{j}" class="rcb"><div id="rc-c{j}" class="rcn">{nums}</div>
-        <div class="rct"><div class="a">Kiraan reps</div><div class="b">{name}</div></div></div>
+        <div class="rct">Reps</div></div>
     </div>""")
         t_in = 0.15 if j == 0 else t0 + 0.04
         s += f'      tl.set(q("n{j}_0"), {{ opacity: 1 }}, T({t_in}));\n' + popin(f"b{j}", t_in, 0.5, 0.36)

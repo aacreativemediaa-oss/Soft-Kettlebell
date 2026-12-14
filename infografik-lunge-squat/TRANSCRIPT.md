@@ -10,6 +10,6 @@ so the graphics follow the two shots. Picture and sound stay untouched. Panels u
 | 19.2–24.5 | Beginner squat variations: DEEP / HALF / PARTIAL |
 | 24.8–end | Start with the lightest kettlebell: 2KG "Mula sini", 4/6/8KG dimmed, "Naik berat bila dah biasa" |
 
-Rep counter, bottom centre (top 1490). It counts at the bottom of each rep, measured from head height and checked on a 5 fps strip.
+Rep counter: small, top centre (top 36 px, above the cap when standing). It shows only the number and "REPS", with no exercise name. It counts at the bottom of each rep, measured from head height and checked on a 5 fps strip.
 - Lunge (each leg = 1 rep): 0.80, 2.80, 5.00, 7.00, 9.20, 11.40, 13.55
 - Squat: 14.35, 16.13, 17.85, 19.52, 21.37, 23.00, 24.70, 26.43, 28.13, 29.90
