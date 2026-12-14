@@ -577,9 +577,14 @@ def scenes():
 .col {{ align-items: center; text-align: center; }}
 .col:not(.up) .hd {{ transform-origin: 50% 50%; }}
 .panel {{ text-align: center; }}
+/* Client request: each graphic group sits in the middle of the video (vertical and horizontal centre) */
+.vc {{ position: absolute; left: 0; top: 0; width: {W}px; height: {H}px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 16px; pointer-events: none; }}
+.vc > .stack, .vc > .col, .vc > .panel {{ position: relative; top: auto !important; left: auto !important; }}
 """
 
     def put(sid, st, en, m, s, extra=""):
+        m = f'    <div class="vc" data-layout-allow-safe-zone>\n{m}\n    </div>'
         files[sid] = (st, en - st, scene_file(sid, st, en - st, m, s, css + extra))
 
     ck = CK.replace('width="34" height="34"', 'width="30" height="30"')
@@ -684,7 +689,7 @@ def scenes():
     s = popin("p0", 34.90, 0.5) + slide("p1", 35.84, -60) + slide("p2", 36.86, -60) + out(["p0", "p1", "p2"], 38.30)
     put("g09", 34.74, 38.44, m, s)
 
-    # ---- g10 CTA (38.44 - end): yellow bag below, grab now, many sizes low stock. Top band: the bell fills the centre.
+    # ---- g10 CTA (38.44 - end): yellow bag below, grab now, many sizes low stock.
     m = f"""    <div class="stack" style="top: 230px;" data-layout-allow-safe-zone>
       <div id="g10-p0" class="pl yellow">{CART_SVG.replace('width="96" height="86"', 'width="34" height="30"')}Grab kat beg kuning sekarang</div>
       <div id="g10-p1" class="pl pink">Banyak saiz dah low stock!</div>

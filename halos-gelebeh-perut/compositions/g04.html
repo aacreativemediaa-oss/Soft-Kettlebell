@@ -99,12 +99,18 @@ svg { display: block; }
 .col { align-items: center; text-align: center; }
 .col:not(.up) .hd { transform-origin: 50% 50%; }
 .panel { text-align: center; }
+/* Client request: each graphic group sits in the middle of the video (vertical and horizontal centre) */
+.vc { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 16px; pointer-events: none; }
+.vc > .stack, .vc > .col, .vc > .panel { position: relative; top: auto !important; left: auto !important; }
 
   </style>
   <div id="root" data-composition-id="g04" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div class="vc" data-layout-allow-safe-zone>
     <div class="stack" style="top: 1040px;" data-layout-allow-safe-zone>
       <div id="g04-p0" class="pl">Nampak simple je kan?</div>
       <div id="g04-p1" class="pl green"><svg width="30" height="30" viewBox="0 0 54 54"><circle cx="27" cy="27" r="25" fill="#39FF14" stroke="#0B0B0B" stroke-width="4"/><path d="M15 28 l8 8 l16 -18" fill="none" stroke="#0B0B0B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>Tapi banyak otot dapat manfaat!</div>
+    </div>
     </div>
   </div>
   <script>

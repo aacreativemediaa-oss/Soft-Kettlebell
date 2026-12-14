@@ -14,7 +14,7 @@ Text uses the reduced scale (headline 80 px) and the panel has a 50% black backi
 | 27.2–30.9 | Boleh buat sambil melutut ataupun duduk atas kerusi | pills Boleh buat sambil: · ✓ Melutut · ✓ Duduk atas kerusi |
 | 30.9–34.7 | Kat rumah, pakai kettlebell jenis lembut | pills Nak buat kat rumah? · ✓ Pakai kettlebell jenis lembut |
 | 34.7–38.4 | Terjatuh pun lantai tak pecah, kaki tak sakit | pills Kalau terjatuh pun: · ✓ Lantai tak pecah · ✓ Kaki tak sakit |
-| 38.4–end | Beg kuning kat bawah… grab sekarang… banyak saiz low stock | pills 🛒 Grab kat beg kuning sekarang · Banyak saiz dah low stock! (top band, above the bell) |
+| 38.4–end | Beg kuning kat bawah… grab sekarang… banyak saiz low stock | pills 🛒 Grab kat beg kuning sekarang · Banyak saiz dah low stock! |
 
 Whisper heard "sadur"; the client confirmed the word is "sado".
-All text and infographics are centred on the frame (client request).
+Every graphic group sits in the middle of the video, centred both vertically and horizontally (client request). This includes the CTA, which now sits over the bell.
