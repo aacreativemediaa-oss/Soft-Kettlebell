@@ -94,6 +94,11 @@ svg { display: block; }
 .panel { background: rgba(11,11,11,.5); }   /* lighter black backing, as approved on the last edits */
 .rt { display: flex; flex-direction: column; align-items: center; gap: 4px; opacity: 0; }
 .rt .n { font-family: 'Anton', sans-serif; font-size: 64px; line-height: 1; color: #fff; -webkit-text-stroke: 4.8px #0B0B0B; paint-order: stroke fill; }
+/* Client request: every text block and infographic centred on the frame */
+.stack { align-items: center; text-align: center; }
+.col { align-items: center; text-align: center; }
+.col:not(.up) .hd { transform-origin: 50% 50%; }
+.panel { text-align: center; }
 
   </style>
   <div id="root" data-composition-id="g04" data-width="1080" data-height="1920" data-layout-allow-overlap>

@@ -572,6 +572,11 @@ def scenes():
 .panel {{ background: rgba(11,11,11,.5); }}   /* lighter black backing, as approved on the last edits */
 .rt {{ display: flex; flex-direction: column; align-items: center; gap: 4px; opacity: 0; }}
 .rt .n {{ font-family: 'Anton', sans-serif; font-size: 80px; line-height: 1; color: #fff; -webkit-text-stroke: 6px {INK}; paint-order: stroke fill; }}
+/* Client request: every text block and infographic centred on the frame */
+.stack {{ align-items: center; text-align: center; }}
+.col {{ align-items: center; text-align: center; }}
+.col:not(.up) .hd {{ transform-origin: 50% 50%; }}
+.panel {{ text-align: center; }}
 """
 
     def put(sid, st, en, m, s, extra=""):
@@ -612,6 +617,8 @@ def scenes():
                      ["Bahu", "Lengan", "Perut", "Serentak!"], top=1000)
     m = m.replace('<svg width="150" height="300" viewBox="0 0 100 200">', '<svg width="118" height="236" viewBox="0 0 100 200">')
     m = m.replace(f'id="g03-mp3" class="mp"', f'id="g03-mp3" class="mp" style="background:{GREEN};"')
+    m = m.replace('<div style="display:flex; align-items:center; gap: 26px;">', '<div style="display:flex; align-items:center; justify-content:center; gap: 26px;">')
+    m = m.replace('<div style="display:flex; flex-direction:column; align-items:flex-start; gap: 18px;">', '<div style="display:flex; flex-direction:column; align-items:center; gap: 18px;">')
     s = (popin("mus", 8.56, 0.85, 0.36)
          + slide("mp0", 10.00, 60) + slide("mp1", 10.46, 60) + slide("mp2", 11.24, 60) + slide("mp3", 11.66, 60)
          + '      tl.fromTo([q("hotf"), q("hotb")], { opacity: 1 }, { opacity: 0.45, duration: 0.45, yoyo: true, repeat: 3, ease: "sine.inOut" }, T(10.0));\n'

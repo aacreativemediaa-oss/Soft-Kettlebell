@@ -17,3 +17,4 @@ Text uses the reduced scale (headline 80 px) and the panel has a 50% black backi
 | 38.4–end | Beg kuning kat bawah… grab sekarang… banyak saiz low stock | pills 🛒 Grab kat beg kuning sekarang · Banyak saiz dah low stock! (top band, above the bell) |
 
 Whisper heard "sadur"; the client confirmed the word is "sado".
+All text and infographics are centred on the frame (client request).
