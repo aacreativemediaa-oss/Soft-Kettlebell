@@ -18,3 +18,8 @@ Text uses the reduced scale (headline 80 px) and the panel has a 50% black backi
 
 Whisper heard "sadur"; the client confirmed the word is "sado".
 Every graphic group sits in the middle of the video, centred both vertically and horizontally (client request). This includes the CTA, which now sits over the bell.
+
+## Final
+- `renders/Halos-Gelebeh-Perut-FINAL-CRF14.mp4`: H.264 CRF 14, 1080×1920, 60 fps, SDR bt709, 44.4 s, ~202 MB (36.4 Mbps)
+- Audio unchanged: −29.3 LUFS, the same as the source
+- `hyperframes check`: 0 errors in every category
