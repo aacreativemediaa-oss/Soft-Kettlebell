@@ -568,6 +568,7 @@ def scenes():
     css = H_CSS + K_CSS + B_CSS + P_CSS + f"""
 .ttl {{ font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 32px; text-transform: uppercase; color: #fff; letter-spacing: .5px; }}
 .kbw {{ display: flex; flex-direction: column; align-items: center; gap: 6px; opacity: 0; }}
+.panel {{ background: rgba(11,11,11,.5); }}   /* lighter black backing (was .88) */
 """
 
     def put(sid, st, en, m, s, extra=""):
