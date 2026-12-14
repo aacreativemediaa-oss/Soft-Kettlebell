@@ -644,7 +644,7 @@ def scenes():
     # ---- g06 (21.0 - 27.2): don't worry, it won't make you bulky; it helps trim stubborn fat
     m = f"""    <div class="stack" style="top: 1000px;" data-layout-allow-safe-zone>
       <div id="g06-p0" class="pl pink">Jangan risau!</div>
-      <div id="g06-p1" class="pl">{xx}Tak buat korang jadi sasa</div>
+      <div id="g06-p1" class="pl">{xx}Tak buat korang jadi sado</div>
       <div id="g06-p2" class="pl green">{ck}Bantu trim lemak degil</div>
     </div>"""
     s = (popin("p0", 21.66, 0.5) + slide("p1", 22.84, -60) + slide("p2", 25.88, -60) + pulse("p2", 26.50)

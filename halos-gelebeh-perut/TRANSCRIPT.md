@@ -10,10 +10,10 @@ Text uses the reduced scale (headline 80 px) and the panel has a 50% black backi
 | 8.5–12.4 | …kuatkan otot bahu, lengan dan perut serentak | Muscle diagram (front/back) + pills BAHU, LENGAN, PERUT, SERENTAK! |
 | 12.4–15.9 | Nampak simple je kan? Tapi banyak otot dapat manfaat | pills Nampak simple je kan? · ✓ Tapi banyak otot dapat manfaat! |
 | 15.9–21.0 | Pusing keliling kepala 10 kali setiap arah | Infographic Cara buat: Pusing keliling kepala · 10× ikut arah jam · 10× lawan arah jam |
-| 21.0–27.2 | Jangan risau… tak buatkan korang jadi sasa… bantu trim lemak degil | pills Jangan risau! · ✕ Tak buat korang jadi sasa · ✓ Bantu trim lemak degil |
+| 21.0–27.2 | Jangan risau… tak buatkan korang jadi sado… bantu trim lemak degil | pills Jangan risau! · ✕ Tak buat korang jadi sado · ✓ Bantu trim lemak degil |
 | 27.2–30.9 | Boleh buat sambil melutut ataupun duduk atas kerusi | pills Boleh buat sambil: · ✓ Melutut · ✓ Duduk atas kerusi |
 | 30.9–34.7 | Kat rumah, pakai kettlebell jenis lembut | pills Nak buat kat rumah? · ✓ Pakai kettlebell jenis lembut |
 | 34.7–38.4 | Terjatuh pun lantai tak pecah, kaki tak sakit | pills Kalau terjatuh pun: · ✓ Lantai tak pecah · ✓ Kaki tak sakit |
 | 38.4–end | Beg kuning kat bawah… grab sekarang… banyak saiz low stock | pills 🛒 Grab kat beg kuning sekarang · Banyak saiz dah low stock! (top band, above the bell) |
 
-Whisper heard "sadur", which is read here as "sasa" (bulky).
+Whisper heard "sadur"; the client confirmed the word is "sado".
