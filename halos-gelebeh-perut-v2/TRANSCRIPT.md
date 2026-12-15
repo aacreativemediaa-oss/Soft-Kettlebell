@@ -18,3 +18,8 @@ middle of the video, centred (the format approved on the first halos video). Tim
 | 43.1–end | Beg kuning kat bawah… grab sekarang… banyak berat dah low stock | pills 🛒 Grab kat beg kuning sekarang · Banyak berat dah low stock! |
 
 Whisper heard "dengar lebih", "helo" and "sadur"; these are read as "gelebeh", "halos" and "sado", as on the first halos video.
+
+## Final
+- `renders/Halos-Gelebeh-Perut-V2-FINAL-CRF14.mp4`: H.264 CRF 14, 1080×1920, 60 fps, SDR bt709, 48.4 s, ~211 MB (34.8 Mbps)
+- Audio level unchanged: −28.9 LUFS against −28.8 LUFS in the source (0.1 dB, from the AAC re-encode)
+- `hyperframes check`: 0 errors in every category
